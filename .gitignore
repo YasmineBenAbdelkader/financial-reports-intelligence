@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Streamlit
+.streamlit/secrets.toml
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Environment variables
+.env
+
+# Financial documents
+sample_data/*.pdf

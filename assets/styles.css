@@ -1,0 +1,297 @@
+
+/* =====================================================
+   FINANCIAL REPORTS INTELLIGENCE
+   QUANTITATIVE RESEARCH TERMINAL
+   LIGHT THEME
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-secondary: #F8FAFC;
+
+    --navy: #172B4D;
+    --navy-light: #263F61;
+
+    --primary: #3978D5;
+    --primary-soft: #EDF4FF;
+
+    --success: #16865B;
+    --success-soft: #EAF7F0;
+
+    --danger: #D9534F;
+    --danger-soft: #FFF0EF;
+
+    --warning: #C58A2C;
+    --warning-soft: #FFF7E8;
+
+    --text-primary: #172B4D;
+    --text-secondary: #68778D;
+    --text-muted: #94A0B0;
+
+    --border: #E3E8EF;
+    --border-strong: #D4DCE7;
+
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(23, 43, 77, 0.035);
+}
+
+/* GLOBAL */
+
+.stApp {
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+}
+
+.block-container {
+    max-width: 1600px;
+    padding: 2rem 2.5rem 3rem;
+}
+
+/* SIDEBAR */
+
+[data-testid="stSidebar"] {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding: 1.2rem 1rem;
+}
+
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: var(--text-secondary);
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: var(--primary-soft);
+}
+
+/* TYPOGRAPHY */
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif !important;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 29px !important;
+    font-weight: 800 !important;
+}
+
+h2 {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+}
+
+h3 {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+/* PAGE HEADER */
+
+.page-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.page-description {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: -8px;
+}
+
+/* KPI CARDS */
+
+.metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    min-height: 145px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+    border-color: #B8CBE7;
+    box-shadow: 0 5px 16px rgba(23, 43, 77, 0.06);
+}
+
+.metric-label {
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+}
+
+.metric-value {
+    color: var(--text-primary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 13px;
+    letter-spacing: -1px;
+}
+
+.metric-footer {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+.metric-positive {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.metric-negative {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.metric-neutral {
+    color: var(--text-muted);
+}
+
+.metric-change {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+/* ANALYTICAL PANELS */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 19px;
+    box-shadow: var(--shadow);
+}
+
+.panel-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.panel-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* STATUS BADGES */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-success {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.status-warning {
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+.status-error {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+/* FILTERS */
+
+.stSelectbox > div > div,
+.stMultiSelect > div > div {
+    background: white;
+    border-color: var(--border);
+    border-radius: 7px;
+}
+
+/* BUTTONS */
+
+.stButton > button {
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 38px;
+}
+
+/* TABLES */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* CHARTS */
+
+[data-testid="stPlotlyChart"] {
+    background: transparent;
+}
+
+/* TABS */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.stTabs [data-baseweb="tab"] {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: var(--border) !important;
+}
+
+/* CLEANUP */
+
+#MainMenu,
+footer {
+    visibility: hidden;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
