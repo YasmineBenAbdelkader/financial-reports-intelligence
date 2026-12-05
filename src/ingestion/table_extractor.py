@@ -157,6 +157,12 @@ def extract_financial_rows(
     Extract financial statement rows using PDF word coordinates.
 
     Page numbers are physical PDF page numbers, starting at 1.
+
+    Each extracted row contains:
+    - page_number
+    - section
+    - label
+    - values
     """
     file_path = Path(file_path)
 
@@ -187,6 +193,7 @@ def extract_financial_rows(
                     )
 
                 page = pdf.pages[page_number - 1]
+
                 rows = _group_words_by_row(
                     page.extract_words()
                 )
@@ -197,8 +204,10 @@ def extract_financial_rows(
                     continue
 
                 pending_label = ""
+                current_section = None
 
                 for row in rows:
+
                     label, values = _extract_row_values(
                         row["words"],
                         year_columns,
@@ -209,26 +218,46 @@ def extract_financial_rows(
                         for value in values.values()
                     )
 
+                    # Detect section headings.
                     if not has_financial_values:
-                        # Preserve a label that continues on the next row.
-                        if label.rstrip().endswith(("and", "-", "–")):
+
+                        if label.endswith(":"):
+                            current_section = (
+                                label.rstrip(":").strip()
+                            )
+
+                            pending_label = ""
+
+                        # Preserve labels continuing on the next row.
+                        elif label.rstrip().endswith(("and", "-", "–")):
                             pending_label = (
                                 f"{pending_label} {label}".strip()
                             )
+
                         continue
 
+                    # Complete a label continued from a previous row.
                     if pending_label:
-                        label = f"{pending_label} {label}".strip()
+                        label = (
+                            f"{pending_label} {label}"
+                        ).strip()
+
                         pending_label = ""
 
                     if not label:
                         continue
 
+                    # Save the extracted financial row.
                     extracted_rows.append({
                         "page_number": page_number,
+                        "section": current_section,
                         "label": label,
                         "values": values,
                     })
+
+                    # A total row generally closes its current subsection.
+                    if label.lower().startswith("total "):
+                        current_section = None
 
     except Exception as error:
         if isinstance(error, (FileNotFoundError, ValueError)):

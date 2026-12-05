@@ -15,10 +15,12 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.venv/
+
 
 # Environment variables
 .env
+.env.*
+!.env.example
 
 # Financial documents
 sample_data/*.pdf

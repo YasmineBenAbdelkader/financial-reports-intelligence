@@ -8,3 +8,6 @@ pdfplumber
 pydantic>=2
 python-dotenv
 pytest
+pdfplumber
+openai>=1.40.0
+google-genai>=1.0.0
