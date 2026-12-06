@@ -26,7 +26,8 @@ class DocumentService:
     - Extract document-level metadata.
     - Detect financial statements.
     - Associate continuation pages with their statements.
-    - Extract and enrich financial rows.
+    - Extract financial rows independently for each statement.
+    - Enrich financial rows with metadata.
     - Classify and validate financial records.
     """
 
@@ -40,6 +41,7 @@ class DocumentService:
         An extractor can be injected for testing.
         Otherwise, the default FinancialExtractor is used.
         """
+
         self.financial_extractor = (
             financial_extractor or FinancialExtractor()
         )
@@ -65,15 +67,21 @@ class DocumentService:
         pages = pdf_data["pages"]
 
         if not pages:
-            raise ValueError("The PDF contains no readable pages.")
+            raise ValueError(
+                "The PDF contains no readable pages."
+            )
 
         total_pages = pdf_data["total_pages"]
 
         # 2. Validate requested pages
         if page_numbers is None:
-            requested_pages = list(range(1, total_pages + 1))
+
+            requested_pages = list(
+                range(1, total_pages + 1)
+            )
 
         else:
+
             if not page_numbers:
                 raise ValueError(
                     "The page_numbers list cannot be empty."
@@ -85,6 +93,7 @@ class DocumentService:
                 )
 
             for page_number in page_numbers:
+
                 if (
                     not isinstance(page_number, int)
                     or isinstance(page_number, bool)
@@ -131,20 +140,42 @@ class DocumentService:
                 "No selected pages belong to a detected financial statement."
             )
 
-        # 7. Extract financial rows
-        extraction_result = extract_financial_rows(
-            file_path=file_path,
-            page_numbers=selected_pages,
-        )
+        # 7. Group pages by financial statement type
+        statement_groups = {}
 
-        financial_rows = extraction_result["rows"]
+        for page_number in selected_pages:
+
+            statement_metadata = (
+                page_statement_metadata[page_number]
+            )
+
+            statement_type = statement_metadata.statement_type
+
+            statement_groups.setdefault(
+                statement_type,
+                [],
+            ).append(page_number)
+
+        # 8. Extract financial rows independently for each statement
+        financial_rows = []
+
+        for statement_type, statement_pages in statement_groups.items():
+
+            extraction_result = extract_financial_rows(
+                file_path=file_path,
+                page_numbers=statement_pages,
+            )
+
+            financial_rows.extend(
+                extraction_result["rows"]
+            )
 
         if not financial_rows:
             raise ValueError(
                 "No financial rows were extracted from the selected pages."
             )
 
-        # 8. Prepare statement metadata for pages containing rows
+        # 9. Prepare statement metadata for pages containing rows
         selected_statements = [
             page_statement_metadata[page_number]
             for page_number in selected_pages
@@ -154,20 +185,20 @@ class DocumentService:
             )
         ]
 
-        # 9. Enrich financial rows with metadata and units
+        # 10. Enrich financial rows with metadata and units
         enriched_rows = enrich_financial_rows(
             financial_rows=financial_rows,
             statements=selected_statements,
         )
 
-        # 10. Classify and validate financial records
+        # 11. Classify and validate financial records
         financial_extraction = (
             self.financial_extractor.extract_financial_data(
                 enriched_rows
             )
         )
 
-        # 11. Build the final structured result
+        # 12. Build the final structured result
         return DocumentProcessingResult(
             document_metadata=document_metadata,
             statement_metadata=statements,
@@ -211,6 +242,7 @@ class DocumentService:
         )
 
         for page in pages:
+
             page_number = page["page_number"]
             page_text = page.get("text", "") or ""
 
@@ -242,10 +274,13 @@ class DocumentService:
             start_page = statement.page_number
 
             if index + 1 < len(ordered_statements):
+
                 end_page = (
                     ordered_statements[index + 1].page_number - 1
                 )
+
             else:
+
                 end_page = processing_end_page
 
             end_page = min(
@@ -260,9 +295,12 @@ class DocumentService:
                 start_page,
                 end_page + 1,
             ):
+
                 page_metadata[page_number] = (
                     statement.model_copy(
-                        update={"page_number": page_number}
+                        update={
+                            "page_number": page_number
+                        }
                     )
                 )
 
